@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💌</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{
+ height:100vh;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#111,#000);color:#fff;text-align:center;
+ transition:.5s
+}
+.container{width:90%;max-width:400px}
+h1{font-size:22px;margin-bottom:30px}
+button{
+ width:100%;padding:15px;margin:10px 0;border:0;border-radius:50px;
+ font-size:18px;font-weight:bold
+}
+.yes{background:#ff4d6d;color:#fff}
+.maybe{background:#ffaa00;color:#fff}
+.no{background:#444;color:#fff}
+.hidden{display:none}
+.heart{font-size:50px;animation:pop 1s infinite alternate}
+@keyframes pop{from{transform:scale(1)}to{transform:scale(1.2)}}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1 id="q">Will you be my Valentine? 💌</h1>
+<div id="b">
+<button class="yes" onclick="yes()">Yes ❤️</button>
+<button class="maybe" onclick="maybe()">Maybe 🤔</button>
+<button class="no" onclick="no()">No 💔</button>
+</div>
+<div id="r"></div>
+</div>
+
+<script>
+function yes(){
+ document.body.style.background="linear-gradient(135deg,#ff4d6d,#ff99ac)";
+ q.innerText="You just made my day 😍💖";
+ b.classList.add("hidden");
+ r.innerHTML="<div class='heart'>❤️</div>";
+}
+function maybe(){
+ document.body.style.background="#ffaa00";
+ q.innerText="Think fast… 😏";
+ setTimeout(()=>q.innerText="Okay now… Yes or Yes? 💌",3000);
+}
+function no(){
+ document.body.style.background="#222";
+ q.innerText="Are you sure? 🥺 Try again...";
+}
+</script>
+</body>
+</html>
